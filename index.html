@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithms Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sorting Algorithms Visualizer</h1>
+        </header>
+
+        <section class="controls-panel">
+            <div class="control-group">
+                <label for="arraySize">Array Size: <span id="arraySizeValue">20</span></label>
+                <input type="range" id="arraySize" min="1" max="50" value="20">
+            </div>
+
+            <div class="control-group">
+                <label for="animationSpeed">Speed (ms): <span id="animationSpeedValue">50</span></label>
+                <input type="range" id="animationSpeed" min="1" max="500" value="50">
+            </div>
+
+            <div class="control-group">
+                <label for="algorithmSelect">Algorithm:</label>
+                <select id="algorithmSelect">
+                    <option value="bubbleSort">Bubble Sort</option>
+                    <option value="mergeSort">Merge Sort</option>
+                    <option value="quickSort">Quick Sort</option>
+                    <!-- Add more algorithms here -->
+                </select>
+            </div>
+
+            <div class="button-group full-width">
+                <button id="generateRandomArrayBtn" class="btn btn-primary">Generate Random Array</button>
+                <button id="useCustomArrayBtn" class="btn btn-secondary">Manually Input Array</button>
+            </div>
+
+            <div class="custom-input-group" id="customInputGroup">
+                <label for="customArrayInput">Enter comma-separated numbers (5-500):</label>
+                <textarea id="customArrayInput" rows="3" placeholder="e.g., 150, 230, 80, 450, 120"></textarea>
+            </div>
+
+            <div class="button-group">
+                <button id="sortBtn" class="btn btn-success">Sort!</button>
+                <button id="measureTimeBtn" class="btn btn-info">Measure Time Complexity</button>
+            </div>
+        </section>
+
+        <section class="visualizer-area">
+            <div id="arrayContainer" class="array-container">
+                <!-- Bars will be injected here by JavaScript -->
+            </div>
+        </section>
+
+        <section class="graph-area">
+            <h2>Time Complexity Comparison</h2>
+            <canvas id="timeComplexityChart"></canvas>
+            <p id="chartMessage" class="chart-message">Click "Measure Time Complexity" to see performance graphs.</p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

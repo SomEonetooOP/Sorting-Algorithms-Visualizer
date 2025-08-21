@@ -1,0 +1,360 @@
+/* style.css */
+
+/* General Body and Container Styling */
+body {
+    font-family: 'Inter', sans-serif; /* Using Inter font as per guidelines */
+    margin: 0;
+    padding: 0;
+    background-color: #1a202c; /* Dark background (gray-900 equivalent) */
+    color: #cbd5e0; /* Light text color (gray-300 equivalent) */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    min-height: 100vh;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #2d3748; /* Darker gray background for container (gray-800 equivalent) */
+    border-radius: 12px; /* Rounded corners */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Header Styling */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #60a5fa; /* Blue-400 equivalent */
+    margin-bottom: 0.5rem;
+}
+
+/* Controls Panel Styling */
+.controls-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background-color: #4a5568; /* Slightly lighter gray for controls (gray-700 equivalent) */
+    border-radius: 8px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #e2e8f0; /* Light gray */
+}
+
+/* Input Range (Slider) Styling */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 150px;
+    height: 8px;
+    background: #60a5fa; /* Blue-400 equivalent */
+    border-radius: 5px;
+    outline: none;
+    opacity: 0.9;
+    transition: opacity .2s;
+    cursor: pointer;
+}
+
+input[type="range"]:hover {
+    opacity: 1;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3b82f6; /* Blue-500 equivalent */
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Select (Dropdown) Styling */
+select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: #4a5568; /* gray-700 equivalent */
+    color: #e2e8f0;
+    border: 1px solid #60a5fa; /* Blue-400 border */
+    font-size: 1rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease-in-out;
+}
+
+select:focus {
+    border-color: #3b82f6; /* Blue-500 equivalent */
+}
+
+/* Buttons Styling */
+.button-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.button-group.full-width {
+    width: 100%; /* Make this group take full width */
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out, box-shadow 0.2s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-primary {
+    background-color: #3b82f6; /* Blue-500 equivalent */
+    color: white;
+}
+.btn-primary:hover:not(:disabled) {
+    background-color: #2563eb; /* Blue-600 equivalent */
+}
+
+.btn-success {
+    background-color: #10b981; /* Green-500 equivalent */
+    color: white;
+}
+.btn-success:hover:not(:disabled) {
+    background-color: #059669; /* Green-600 equivalent */
+}
+
+.btn-info {
+    background-color: #8b5cf6; /* Purple-500 equivalent */
+    color: white;
+}
+.btn-info:hover:not(:disabled) {
+    background-color: #7c3aed; /* Purple-600 equivalent */
+}
+
+.btn-secondary {
+    background-color: #64748b; /* Slate-500 equivalent */
+    color: white;
+}
+.btn-secondary:hover:not(:disabled) {
+    background-color: #475569; /* Slate-600 equivalent */
+}
+
+/* New: Active button state */
+.btn-active {
+    background-color: #1e40af; /* Darker blue for active primary */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    transform: translateY(0);
+}
+.btn-secondary.btn-active {
+    background-color: #334155; /* Darker slate for active secondary */
+}
+
+
+/* Custom Input Group Styling */
+.custom-input-group {
+    width: 100%; /* Take full width */
+    display: flex; /* Changed to flex for default */
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.custom-input-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+textarea#customArrayInput {
+    width: 80%; /* Adjust width as needed */
+    max-width: 500px;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #1f2937; /* Darker background for input */
+    color: #e2e8f0;
+    border: 1px solid #60a5fa;
+    font-size: 1rem;
+    resize: vertical; /* Allow vertical resizing */
+    min-height: 60px;
+    outline: none;
+    transition: border-color 0.2s ease-in-out;
+}
+
+textarea#customArrayInput:focus {
+    border-color: #3b82f6;
+}
+
+
+/* Visualizer Area Styling */
+.visualizer-area {
+    width: 100%;
+    height: 400px; /* Fixed height for visualization */
+    background-color: #1f2937; /* Darker gray (gray-800 equivalent) */
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Align bars to the bottom */
+    overflow: hidden; /* Hide overflow if bars are too many/wide */
+}
+
+.array-container {
+    display: flex;
+    align-items: flex-end;
+    height: 100%; /* Take full height of visualizer-area */
+    width: 100%; /* Take full width */
+    justify-content: center; /* Center bars horizontally */
+}
+
+.array-bar {
+    background-color: #60a5fa; /* Default blue-400 */
+    margin: 0 1px; /* Small gap between bars */
+    transition: height 0.1s ease-in-out, background-color 0.1s ease-in-out; /* Smooth transitions */
+    border-radius: 2px;
+}
+
+/* Bar state colors */
+.bar-default { background-color: #60a5fa; } /* blue-400 */
+.bar-compare { background-color: #f87171; } /* red-400 */
+.bar-swap { background-color: #fbbf24; } /* amber-400 */
+.bar-sorted { background-color: #4ade80; } /* green-400 */
+.bar-pivot { background-color: #a78bfa; } /* violet-400 */
+
+/* Graph Area Styling */
+.graph-area {
+    background-color: #1f2937; /* Darker gray (gray-800 equivalent) */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.graph-area h2 {
+    font-size: 1.8rem;
+    color: #60a5fa; /* Blue-400 equivalent */
+    margin-bottom: 15px;
+}
+
+#timeComplexityChart {
+    background-color: #2d3748; /* Chart background */
+    border-radius: 8px;
+    padding: 10px;
+    max-height: 400px; /* Limit chart height */
+}
+
+.chart-message {
+    margin-top: 15px;
+    font-style: italic;
+    color: #9ca3af; /* Gray-400 equivalent */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .controls-panel {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    input[type="range"] {
+        width: 100%;
+        max-width: 200px; /* Constrain slider width */
+    }
+
+    select {
+        width: 100%;
+    }
+
+    .visualizer-area {
+        height: 300px; /* Adjust height for smaller screens */
+    }
+
+    .array-bar {
+        margin: 0 0.5px; /* Smaller gap for more bars on small screens */
+    }
+
+    textarea#customArrayInput {
+        width: 95%; /* Make textarea wider on small screens */
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    .visualizer-area {
+        height: 250px;
+    }
+}
